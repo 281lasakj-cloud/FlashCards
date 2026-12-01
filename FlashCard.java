@@ -6,7 +6,7 @@ public class FlashCard
     public static void main(String[] args) throws IOException 
     {
         // Create your map, you can assume it will always be <String, String>
-
+        HashMap<String, String> map = new HashMap<String, String>();
         
         // Set up file reading   
         String fileName = "data/numbers.txt";
@@ -17,28 +17,54 @@ public class FlashCard
         
         // get information about the first key and value, 
         //which are the meanings of each <key, value> pair
-        String keyInfo = "replace this with the appropriate method call";
-        String valueInfo = "replace this with the appropriate method call";
+        String keyInfo = info.next();
+        String valueInfo = info.next();
         info.nextLine();
 
         
         String key;
         String value;
 
-        boolean done = false;
+        boolean done = !info.hasNext();
         //replace false with the appropriate method call
         while (!done)   // Reads the key/value pairs from the file and puts them into the map   
         {
-            key = "replace this with the appropriate method call";  
-            value = "replace this with the appropriate method call";
+            key = info.next();  
+            value = info.next();
             info.nextLine();
             
             //Add the <key, value> pair to the map
-            
+            map.put(key,value);
+            done = !info.hasNext();
         }
+
+        info.close();
 
         Scanner scan = new Scanner(System.in);
         // Interact with user, getting keys and displaying value
-        
+        boolean end = false;
+
+        while(!end){
+            System.out.println("1. Practice Terms \n2. Take a Practice Quiz \n3. Quit \nChoose a Number: ");
+            
+            String choice = scan.nextLine();
+            if(choice.equals(1)){
+                boolean playerDone = false;
+
+                while(!done){
+                    System.out.print("\nEnter a key or type menu to exit.");
+                    String input = scan.nextLine();
+
+                    if(input.equalsIgnoreCase("menu")){
+                        playerDone = true;
+                    }
+                    else if (map.containsKey(input))
+                    {
+                        System.out.println("The number is: " + map.get(input));
+                    }
+
+                }
+            }
+        }
     }
 } 
