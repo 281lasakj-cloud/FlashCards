@@ -48,10 +48,10 @@ public class FlashCard
             System.out.println("1. Practice Terms \n2. Take a Practice Quiz \n3. Quit \nChoose a Number: ");
             
             String choice = scan.nextLine();
-            if(choice.equals(1)){
+            if(choice.equals("1")){
                 boolean playerDone = false;
 
-                while(!done){
+                while(!playerDone){
                     System.out.print("\nEnter a key or type menu to exit.");
                     String input = scan.nextLine();
 
@@ -62,8 +62,45 @@ public class FlashCard
                     {
                         System.out.println("The number is: " + map.get(input));
                     }
-
+                    else
+                    {
+                        System.out.println("No info available.");
+                        
+                        System.out.print("Enter the number in words: ");
+                        String newValue = scan.nextLine();
+                        map.put(input, newValue);
+                        FileWriter file = new FileWriter(fileName, true);
+                        file.write("\n" + input + "#" + newValue);
+                        file.close();
+                        System.out.println("New info saved!");
+                    }
                 }
+            }
+            else if(choice.equals("2")){
+                ArrayList<String> key = new ArrayList<String>(map.keySet());
+                Collections.suffle(key);
+                int score = 0;
+
+                System.out.println("Starting Quiz. Type menu to go back to menu.");
+                for(int i = 0; i < key.size(); i++){
+                    String randomKey = key.get(i);
+
+                    System.out.println("What is the meaning of: " + randomKey);
+                    String answer = scan.nextLine();
+
+                    if(answer.equalsIgnoreCase("menu")){
+                        break;
+                    }
+                    if(answer.equalsIgnoreCase(map.get(randomKey))){
+                        System.out.println("Correct");
+                        score++;
+                    }
+                    else{
+                        System.out.println("Incorrect, the answer is: " + map.get(randomKey));
+                    }
+                }
+
+                System.out.println("Your score is: " + score + "/" + keys.size());
             }
         }
     }
