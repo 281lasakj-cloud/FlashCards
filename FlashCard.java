@@ -19,8 +19,6 @@ public class FlashCard
         //which are the meanings of each <key, value> pair
         String keyInfo = info.next();
         String valueInfo = info.next();
-        info.nextLine();
-
         
         String key;
         String value;
@@ -77,21 +75,23 @@ public class FlashCard
                 }
             }
             else if(choice.equals("2")){
-                ArrayList<String> key = new ArrayList<String>(map.keySet());
-                Collections.suffle(key);
+                ArrayList<String> keys = new ArrayList<String>(map.keySet());
+                Collections.shuffle(keys);
                 int score = 0;
+                int total = 0;
 
                 System.out.println("Starting Quiz. Type menu to go back to menu.");
-                for(int i = 0; i < key.size(); i++){
-                    String randomKey = key.get(i);
+                for(int i = 0; i < keys.size(); i++){
+                    String randomKey = keys.get(i);
 
                     System.out.println("What is the meaning of: " + randomKey);
                     String answer = scan.nextLine();
 
-                    if(answer.equalsIgnoreCase("menu")){
+                    if(answer.trim().equalsIgnoreCase("menu")){
                         break;
                     }
-                    if(answer.equalsIgnoreCase(map.get(randomKey))){
+                    total++;
+                    if(answer.trim().equalsIgnoreCase(map.get(randomKey).trim())){
                         System.out.println("Correct");
                         score++;
                     }
@@ -100,8 +100,17 @@ public class FlashCard
                     }
                 }
 
-                System.out.println("Your score is: " + score + "/" + keys.size());
+                System.out.println("Your score is: " + score + "/" + total);
+            }
+            else if(choice.equals("3")){
+                end = true;
+                System.out.println("Thank you for using FlashCards!");
+            }
+            else
+            {
+                System.out.println("Invalid choice. Please try again.");
             }
         }
+        scan.close();
     }
-} 
+}
